@@ -31,6 +31,7 @@ document.getElementById('calc-btn').addEventListener('click', async () => {
         
         const data = await response.json();
         renderResult(data);
+        fetchHistory(); // 이력 업데이트
     } catch (error) {
         console.error('Error:', error);
         alert('서버 연결에 실패했습니다. (서버가 실행 중인지 확인해 주세요)');
@@ -87,3 +88,27 @@ function renderResult(data) {
         });
     }
 }
+
+async function fetchHistory() {
+    try {
+        const response = await fetch('http://localhost:5000/api/history');
+        const data = await response.json();
+        
+        const historyList = document.getElementById('history-list');
+        historyList.innerHTML = data.map(h => `
+            <div class="history-item">
+                <div class="h-exp">${h.expression}</div>
+                <div class="h-res">${h.result}</div>
+                <div class="h-meta">
+                    <span>${h.level}</span>
+                    <span>${h.created_at}</span>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('History Error:', error);
+    }
+}
+
+// 초기 로드 시 이력 가져오기
+fetchHistory();

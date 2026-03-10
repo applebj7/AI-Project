@@ -2,3 +2,5 @@ flask
 flask-cors
 python-dotenv
 groq
+flask-sqlalchemy
+psycopg2-binary

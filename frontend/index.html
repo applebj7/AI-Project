@@ -18,27 +18,38 @@
             <p style="color: var(--text-muted); text-align: center;">AI가 설명해주는 맞춤형 학습 계산기</p>
         </header>
 
-        <main>
-            <section class="input-section">
-                <!-- 수준 선택 탭 -->
-                <div class="level-tabs" id="level-tabs">
-                    <button class="level-tab active" data-level="초등">초등</button>
-                    <button class="level-tab" data-level="중등">중등</button>
-                    <button class="level-tab" data-level="고등">고등</button>
-                    <button class="level-tab" data-level="대학">대학</button>
-                </div>
+        <main class="main-container">
+            <!-- 메인 계산기 영역 -->
+            <div class="calculator-area">
+                <section class="input-section">
+                    <!-- 수준 선택 탭 -->
+                    <div class="level-tabs" id="level-tabs">
+                        <button class="level-tab active" data-level="초등">초등</button>
+                        <button class="level-tab" data-level="중등">중등</button>
+                        <button class="level-tab" data-level="고등">고등</button>
+                        <button class="level-tab" data-level="대학">대학</button>
+                    </div>
 
-                <!-- 수식 입력 그룹 -->
-                <div class="input-group">
-                    <input type="text" id="expression-input" placeholder="이차방정식, 미분, 사칙연산 등 입력..." spellcheck="false">
-                    <button id="calc-btn">계산하기</button>
+                    <!-- 수식 입력 그룹 -->
+                    <div class="input-group">
+                        <input type="text" id="expression-input" placeholder="이차방정식, 미분, 사칙연산 등 입력..." spellcheck="false">
+                        <button id="calc-btn">계산하기</button>
+                    </div>
+                </section>
+                
+                <!-- 결과 표시 섹션 -->
+                <div id="result-container" class="hidden">
+                    <!-- JS에서 동적으로 생성됩니다 -->
                 </div>
-            </section>
-            
-            <!-- 결과 표시 섹션 -->
-            <div id="result-container" class="hidden">
-                <!-- JS에서 동적으로 생성됩니다 -->
             </div>
+
+            <!-- 이력창 영역 -->
+            <aside class="history-area" id="history-area">
+                <h3>📜 검색 이력</h3>
+                <div id="history-list" class="history-list">
+                    <!-- 이력 항목이 여기에 추가됩니다 -->
+                </div>
+            </aside>
         </main>
     </div>
     <script src="js/main.js"></script>
